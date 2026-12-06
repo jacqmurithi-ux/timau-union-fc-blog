@@ -66,3 +66,20 @@
 .story-page .related-story-read:hover,.story-page .related-stories-all:hover{text-decoration:underline;}
 .story-page .related-stories-all{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 14px;background:var(--red);color:#fff;font-size:12px;font-weight:800;text-decoration:none;}
 .story-page .related-stories-all:hover{background:#9f1023;text-decoration:none;}
+
+
+/* Editorial article typography and clearly identifiable action links. */
+.story-page .article-content{color:#242831;font-size:17px;line-height:1.9;letter-spacing:.002em}
+.story-page .article-content p{margin:0 0 22px}
+.story-page .article-content p.lead{font-size:19px;line-height:1.8;color:#343944;font-weight:500;padding-left:18px;border-left:3px solid var(--red)}
+.story-page .article-content h2{margin:42px 0 16px;padding:0 0 12px;border-bottom:1px solid #dededb;color:#17191d;font-size:clamp(23px,3vw,29px);font-weight:900;line-height:1.22;letter-spacing:-.035em}
+.story-page .article-content h2:before{content:"";display:block;width:38px;height:4px;background:var(--red);margin-bottom:13px}
+.story-page .article-content h3{margin:30px 0 12px;color:#20232a;font-size:20px;font-weight:850;line-height:1.3}
+.story-page .article-content strong{color:#17191d;font-weight:850}
+.story-page .article-content a{color:#a90d24;font-weight:800;text-decoration:underline;text-decoration-color:#d99aa4;text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
+.story-page .article-content a:hover{color:#650817;text-decoration-color:#650817}
+.story-page .article-content ul,.story-page .article-content ol{padding-left:24px;margin:0 0 24px;color:#30343c}
+.story-page .article-content li{padding-left:5px;margin:0 0 9px}
+.story-page .article-content blockquote{background:#fff;border-left:4px solid var(--red);padding:18px 22px;box-shadow:0 5px 20px #17191d08}
+.story-page .story-share{margin-top:44px}
+@media(max-width:700px){.story-page .article-content{font-size:16px;line-height:1.82}.story-page .article-content p.lead{font-size:17px}.story-page .article-content h2{margin-top:34px}}
