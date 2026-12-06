@@ -19,7 +19,36 @@ document.addEventListener("DOMContentLoaded",async function(){
     var image=document.getElementById("story-image"),imageWrap=document.getElementById("story-image-wrap");
     if(a.image_url){image.src=a.image_url;image.alt=a.title;imageWrap.hidden=false;}else{image.removeAttribute("src");image.alt="";imageWrap.hidden=true;}
     body.replaceChildren();
-    (a.body||"").split(/\n\s*\n/).map(function(p){return p.trim();}).filter(Boolean).forEach(function(p){body.append(el("p","",p));});
+    function appendInline(target, text){
+      var pattern=/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s]+)|\*\*([^*]+)\*\*/g;
+      var last=0, match;
+      while((match=pattern.exec(text))){
+        if(match.index>last)target.append(document.createTextNode(text.slice(last,match.index)));
+        if(match[1]){
+          var link=document.createElement("a");link.href=match[2];link.textContent=match[1];link.target="_blank";link.rel="noopener noreferrer";target.append(link);
+        }else if(match[3]){
+          var url=match[3].replace(/[.,!?;:]+$/,"");var link=document.createElement("a");link.href=url;link.textContent=url;link.target="_blank";link.rel="noopener noreferrer";target.append(link);
+          if(url.length<match[3].length)target.append(document.createTextNode(match[3].slice(url.length)));
+        }else if(match[4]){
+          var strong=document.createElement("strong");strong.textContent=match[4];target.append(strong);
+        }
+        last=pattern.lastIndex;
+      }
+      if(last<text.length)target.append(document.createTextNode(text.slice(last)));
+    }
+    var blocks=(a.body||"").replace(/\r/g,"").split(/\n\s*\n/).map(function(p){return p.trim();}).filter(Boolean);
+    blocks.forEach(function(block,index){
+      var lines=block.split("\n").map(function(line){return line.trim();}).filter(Boolean);
+      if(lines.length===1 && /^##\s+/.test(lines[0])){
+        body.append(el("h2","",lines[0].replace(/^##\s+/,"")));return;
+      }
+      if(lines.length===1 && /^###\s+/.test(lines[0])){
+        body.append(el("h3","",lines[0].replace(/^###\s+/,"")));return;
+      }
+      var p=el("p",index===0?"lead":"");
+      lines.forEach(function(line,lineIndex){if(lineIndex)p.append(document.createElement("br"));appendInline(p,line);});
+      body.append(p);
+    });
     if(!body.children.length)body.append(el("p","","This story has no article text yet."));
 
     /* Suggest related stories after the full article body. */
