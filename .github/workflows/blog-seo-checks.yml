@@ -1,0 +1,19 @@
+name: Blog SEO checks
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check scripts/sync-blog-stories.mjs
+      - run: node --test tests/blog-seo-generator.test.mjs
