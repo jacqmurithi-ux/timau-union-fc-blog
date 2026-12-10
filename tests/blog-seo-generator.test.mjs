@@ -20,3 +20,12 @@ test("story template installs the shared Google Tag Manager container for genera
   assert.ok(template.includes("googletagmanager.com/gtm.js?id="));
   assert.ok(template.includes("googletagmanager.com/ns.html?id=GTM-WF8RKN5Q"));
 });
+
+
+test("scheduled SEO generation opens a reviewable PR instead of pushing to main", async () => {
+  const workflow = await fs.readFile(".github/workflows/sync-blog-story-previews.yml", "utf8");
+  assert.match(workflow, /peter-evans\/create-pull-request@v7/);
+  assert.match(workflow, /pull-requests: write/);
+  assert.match(workflow, /automation\/published-story-seo/);
+  assert.doesNotMatch(workflow, /git push origin HEAD:main/);
+});
