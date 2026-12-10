@@ -18,5 +18,5 @@ test("story template installs the shared Google Tag Manager container for genera
   const template = await fs.readFile("story.html", "utf8");
   assert.equal((template.match(/GTM-WF8RKN5Q/g) || []).length, 2);
   assert.ok(template.includes("googletagmanager.com/gtm.js?id="));
-  assert.ok(template.includes("googletagmanager.com/gtm.js?id="));
+  assert.ok(template.includes("googletagmanager.com/ns.html?id=GTM-WF8RKN5Q"));
 });
